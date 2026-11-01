@@ -1,0 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+
+public class Nyitrai_Kamilla_Lab2Context(DbContextOptions<Nyitrai_Kamilla_Lab2Context> options) : DbContext(options)
+{
+    public DbSet<Nyitrai_Kamilla_Lab2.Models.Book> Book { get; set; } = default!;
+}
