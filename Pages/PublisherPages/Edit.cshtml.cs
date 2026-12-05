@@ -24,7 +24,7 @@ namespace Nyitrai_Kamilla_Lab2.Pages.PublisherPages
                 return NotFound();
             }
 
-            var publisher = await _context.Set<Publisher>().FirstOrDefaultAsync(m => m.ID == id);
+            var publisher = await _context.Publisher.FirstOrDefaultAsync(m => m.ID == id);
             if (publisher == null)
             {
                 return NotFound();
@@ -64,7 +64,7 @@ namespace Nyitrai_Kamilla_Lab2.Pages.PublisherPages
 
         private bool PublisherExists(int id)
         {
-            return _context.Set<Publisher>().Any(e => e.ID == id);
+            return _context.Publisher.Any(e => e.ID == id);
         }
     }
 }

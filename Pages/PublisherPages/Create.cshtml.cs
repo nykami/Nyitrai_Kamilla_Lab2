@@ -29,7 +29,7 @@ namespace Nyitrai_Kamilla_Lab2.Pages.PublisherPages
                 return Page();
             }
 
-            _context.Set<Publisher>().Add(Publisher);
+            _context.Publisher.Add(Publisher);
             await _context.SaveChangesAsync();
 
             return RedirectToPage("./Index");

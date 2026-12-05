@@ -18,7 +18,7 @@ namespace Nyitrai_Kamilla_Lab2.Pages.PublisherPages
 
         public async Task OnGetAsync()
         {
-            Publisher = await _context.Set<Publisher>().ToListAsync();
+            Publisher = await _context.Publisher.ToListAsync();
         }
     }
 }

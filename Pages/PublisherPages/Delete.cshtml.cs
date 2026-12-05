@@ -24,7 +24,7 @@ namespace Nyitrai_Kamilla_Lab2.Pages.PublisherPages
                 return NotFound();
             }
 
-            var publisher = await _context.Set<Publisher>().FirstOrDefaultAsync(m => m.ID == id);
+            var publisher = await _context.Publisher.FirstOrDefaultAsync(m => m.ID == id);
             if (publisher == null)
             {
                 return NotFound();
@@ -41,11 +41,11 @@ namespace Nyitrai_Kamilla_Lab2.Pages.PublisherPages
                 return NotFound();
             }
 
-            var publisher = await _context.Set<Publisher>().FindAsync(id);
+            var publisher = await _context.Publisher.FindAsync(id);
             if (publisher != null)
             {
                 Publisher = publisher;
-                _context.Set<Publisher>().Remove(Publisher);
+                _context.Publisher.Remove(Publisher);
                 await _context.SaveChangesAsync();
             }
 
