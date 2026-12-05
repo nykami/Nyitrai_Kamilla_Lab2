@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nyitrai_Kamilla_Lab2.Models
 {
@@ -8,7 +9,18 @@ namespace Nyitrai_Kamilla_Lab2.Models
         public string FirstName { get; set; }
         public string LastName { get; set; }
 
+        [Display(Name = "Full Name")] 
+        public string FullName 
+        { 
+            get 
+            { 
+                return FirstName + " " + LastName; 
+            } 
+        }
+
         [NotMapped]
         public string AuthorName => $"{FirstName} {LastName}".Trim();
+
+        public ICollection<Book>? Books { get; set; }
     }
 }
