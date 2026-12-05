@@ -32,6 +32,7 @@ public class EditModel : PageModel
         }
         Book = book;
         ViewData["PublisherID"] = new SelectList(_context.Publisher, "ID", "PublisherName");
+        ViewData["AuthorID"] = new SelectList(_context.Author.AsEnumerable(), "ID", "AuthorName");
         return Page();
     }
 
