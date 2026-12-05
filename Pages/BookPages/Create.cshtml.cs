@@ -6,7 +6,7 @@ using Nyitrai_Kamilla_Lab2.Models;
 
 namespace Nyitrai_Kamilla_Lab2.Pages.BookPages;
 
-public class CreateModel : PageModel
+public class CreateModel : BookCategoriesPageModel
 {
     private readonly Nyitrai_Kamilla_Lab2Context _context;
 
@@ -19,18 +19,32 @@ public class CreateModel : PageModel
     {
         ViewData["PublisherID"] = new SelectList(_context.Publisher, "ID", "PublisherName");
         ViewData["AuthorID"] = new SelectList(_context.Author.AsEnumerable(), "ID", "AuthorName");
-        return Page();
+
+        var book = new Book
+        {
+            BookCategories = new List<BookCategory>()
+        };
+
+        PopulateAssignedCategoryData(_context, book);
+            return Page();
     }
 
     [BindProperty]
     public Book Book { get; set; } = default!;
 
-    // To protect from overposting attacks, see https://aka.ms/RazorPagesCRUD.
-    public async Task<IActionResult> OnPostAsync()
+    public async Task<IActionResult> OnPostAsync(string[] selectedCategories)
     {
-        if (!ModelState.IsValid)
+        if (selectedCategories != null && selectedCategories.Length > 0)
         {
-            return Page();
+            Book.BookCategories = new List<BookCategory>();
+            foreach (var cat in selectedCategories)
+            {
+                var catToAdd = new BookCategory
+                {
+                    CategoryID = int.Parse(cat)
+                };
+                Book.BookCategories.Add(catToAdd);
+            }
         }
 
         _context.Book.Add(Book);
