@@ -22,13 +22,16 @@ public class IndexModel : PageModel
 
     public string TitleSort { get; set; } = string.Empty;
     public string AuthorSort { get; set; } = string.Empty;
+    public string CurrentFilter { get; set; } = string.Empty;
 
-    public async Task OnGetAsync(int? id, int? categoryID, string sortOrder)
+    public async Task OnGetAsync(int? id, int? categoryID, string sortOrder, string searchString)
     {
         BookD = new BookData();
 
         TitleSort = String.IsNullOrEmpty(sortOrder) ? "title_desc" : "";
         AuthorSort = sortOrder == "author" ? "author_desc" : "author";
+
+        CurrentFilter = searchString;
 
         BookD.Books = await _context.Book
         .Include(b => b.Author)
@@ -38,7 +41,15 @@ public class IndexModel : PageModel
         .OrderBy(b => b.Title)
         .ToListAsync();
 
-        if (id != null)
+        if (!String.IsNullOrEmpty(searchString))
+        {
+            BookD.Books = BookD.Books.Where(s =>
+            (s.Author.FirstName.Contains(searchString)) ||
+            (s.Author.LastName.Contains(searchString)) ||
+            (s.Title.Contains(searchString)));
+        }
+
+            if (id != null)
         {
             BookID = id.Value;
             Book book = BookD.Books
