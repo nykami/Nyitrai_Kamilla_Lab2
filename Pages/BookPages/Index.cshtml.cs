@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Nyitrai_Kamilla_Lab2.Models;
 
@@ -19,9 +20,15 @@ public class IndexModel : PageModel
     public int BookID { get; set; }
     public int CategoryID { get; set; }
 
-    public async Task OnGetAsync(int? id, int? categoryID)
+    public string TitleSort { get; set; } = string.Empty;
+    public string AuthorSort { get; set; } = string.Empty;
+
+    public async Task OnGetAsync(int? id, int? categoryID, string sortOrder)
     {
         BookD = new BookData();
+
+        TitleSort = String.IsNullOrEmpty(sortOrder) ? "title_desc" : "";
+        AuthorSort = sortOrder == "author" ? "author_desc" : "author";
 
         BookD.Books = await _context.Book
         .Include(b => b.Author)
@@ -37,6 +44,22 @@ public class IndexModel : PageModel
             Book book = BookD.Books
             .Where(i => i.ID == id.Value).Single();
             BookD.Categories = book.BookCategories.Select(s => s.Category);
+        }
+
+        switch (sortOrder)
+        {
+            case "title_desc":
+                BookD.Books = BookD.Books.OrderByDescending(s => s.Title);
+                break;
+            case "author":
+                BookD.Books = BookD.Books.OrderBy(s => s.Author.FullName);
+                break;
+            case "author_desc":
+                BookD.Books = BookD.Books.OrderByDescending(s => s.Author.FullName);
+                break;
+            default:
+                BookD.Books = BookD.Books.OrderBy(s => s.Title);
+                break;
         }
     }
 }
