@@ -16,9 +16,6 @@
             <th>
                 @Html.DisplayNameFor(model => model.Category[0].CategoryName)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Category[0].BookCategories)
-            </th>
             <th></th>
         </tr>
     </thead>
@@ -30,12 +27,9 @@
         {
             selectedRow = "table-success";
         }
-        <tr>
+        <tr class="@selectedRow">
             <td>
                 @Html.DisplayFor(model => item.CategoryName)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.BookCategories)
             </td>
             <td>
                 <a asp-page="./Index" asp-route-id="@item.ID">Select</a> |
@@ -59,7 +53,7 @@
             {
                 selectedRow = "table-success";
             }
-            <tr class="@selectedRow">
+            <tr class="table-success">
                 <td>
                     @{
                         foreach (var b in item.BookCategories)

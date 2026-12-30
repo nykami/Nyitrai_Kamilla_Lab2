@@ -10,16 +10,16 @@ namespace Nyitrai_Kamilla_Lab2.Models
         public string LastName { get; set; }
 
         [Display(Name = "Full Name")] 
-        public string FullName 
-        { 
-            get 
-            { 
-                return FirstName + " " + LastName; 
-            } 
-        }
+        //public string FullName 
+        //{ 
+        //    get 
+        //    { 
+        //        return FirstName + " " + LastName; 
+        //    } 
+        //}
 
         [NotMapped]
-        public string AuthorName => $"{FirstName} {LastName}".Trim();
+        public string FullName => $"{FirstName} {LastName}".Trim();
 
         public ICollection<Book>? Books { get; set; }
     }
